@@ -57,17 +57,3 @@ Calling add with negative numbers will return the message "Negative not allowed 
 Calling add with multiple errors will return all error messages separated by newlines.
 
 "-1,,2" is invalid and return the message "Negative not allowed : -1\nNumber expected but ',' found at position 3." "-1,,-2" is invalid and return the message "Negative not allowed : -1\nNumber expected but ',' found at position 3.\nNegative not allowed : -2"
-
-## Errors management
-
-Introduce an internal add function returning a number instead of a String, and test many solutions for the error messages.
-
-- Exception
-- maybe and monad approch
-- POSIX return code with message managemement
-- tuple with error struct like in Go
-etc.
-
-## Other operations
-
-Write a function for multiply with same rules
