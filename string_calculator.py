@@ -30,13 +30,13 @@ def __add_numbers(separators, numbers):
 
 
 def __validate_input(separators, numbers):
+
     validations = [
-        __last_character_of_input_must_not_be_separator,
         __negative_numbers_are_not_allowed,
         __must_not_include_empty_number,
         __numbers_must_not_include_invalid_delimiter,
+        __last_character_of_input_must_not_be_separator,
     ]
-
     errors = []
     for validation in validations:
         try:

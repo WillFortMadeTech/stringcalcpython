@@ -93,6 +93,11 @@ def test_negative_numbers_not_allowed(input_str, expected):
             "-1,,-2",
             "Negative not allowed : -1, -2\nNumber expected but ',' found at position 3.",
         ],
+        [
+            # Todo: Wilf to deal with it thikning the - is invalid delimiter etc.
+            "-1,,-2|4,",
+            "Negative not allowed : -1, -2\nNumber expected but ',' found at position 3.\n',' expected but '|' found at position 4.\nNumber expected but EOF found",
+        ],
     ],
 )
 def test_multiple_errors(input_str, expected):
