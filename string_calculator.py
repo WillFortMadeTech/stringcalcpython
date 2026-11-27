@@ -30,10 +30,30 @@ def __add_numbers(separators, numbers):
 
 
 def __validate_input(separators, numbers):
-    __last_character_of_input_must_not_be_separator(separators, numbers)
-    __must_not_include_empty_number(separators, numbers)
-    __numbers_must_not_include_invalid_delimiter(separators, numbers)
-    __negative_numbers_are_not_allowed(separators, numbers)
+    errors = []
+
+    try:
+        __last_character_of_input_must_not_be_separator(separators, numbers)
+    except ValueError as error:
+        errors.append(str(error))
+
+    try:
+        __negative_numbers_are_not_allowed(separators, numbers)
+    except ValueError as error:
+        errors.append(str(error))
+
+    try:
+        __must_not_include_empty_number(separators, numbers)
+    except ValueError as error:
+        errors.append(str(error))
+
+    try:
+        __numbers_must_not_include_invalid_delimiter(separators, numbers)
+    except ValueError as error:
+        errors.append(str(error))
+
+    if len(errors) > 0:
+        raise ValueError("\n".join(errors))
 
 
 def __last_character_of_input_must_not_be_separator(separators, numbers):
@@ -44,7 +64,8 @@ def __last_character_of_input_must_not_be_separator(separators, numbers):
 def __numbers_must_not_include_invalid_delimiter(separators, numbers):
     for number_str in __split_number_string(separators, numbers):
         try:
-            number = float(number_str)
+            if number_str != "":
+                number = float(number_str)
         except:
             invalid_char = re.search(r"[^\d.]", number_str)
             index = numbers.index(number_str) + invalid_char.start()
@@ -63,9 +84,15 @@ def __must_not_include_empty_number(separators, numbers):
 
 def __negative_numbers_are_not_allowed(separators, numbers):
 
+    def is_negative(number):
+        try:
+            return number != "" and Decimal(number) < 0
+        except:
+            return False
+
     negativeArray = list(
         filter(
-            lambda number: Decimal(number) < 0,
+            is_negative,
             __split_number_string(separators, numbers),
         )
     )
