@@ -59,7 +59,7 @@ def __numbers_must_not_include_invalid_delimiter(separators, numbers):
             if number_str != "":
                 number = float(number_str)
         except:
-            invalid_char = re.search(r"[^\d.]", number_str)
+            invalid_char = re.search(r"(?!^-\.?\d)[^\d.]", number_str)
             index = numbers.index(number_str) + invalid_char.start()
             raise ValueError(
                 f"'{separators[0]}' expected but '{invalid_char.group()}' found at position {index}."
@@ -75,19 +75,10 @@ def __must_not_include_empty_number(separators, numbers):
 
 
 def __negative_numbers_are_not_allowed(separators, numbers):
+    tokens = __split_number_string(separators, numbers)
+    leading_numbers = [re.match(r"-?\d*\.?\d+", token) for token in tokens]
+    negativeArray = [m.group() for m in leading_numbers if m and Decimal(m.group()) < 0]
 
-    def is_negative(number):
-        try:
-            return number != "" and Decimal(number) < 0
-        except:
-            return False
-
-    negativeArray = list(
-        filter(
-            is_negative,
-            __split_number_string(separators, numbers),
-        )
-    )
     if len(negativeArray) > 0:
         raise ValueError(f"Negative not allowed : {', '.join(negativeArray)}")
 
